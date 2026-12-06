@@ -78,10 +78,11 @@ jobs:
     name: Checks
     needs:
       - plan
+    if: needs.plan.outputs.job-total != '0'
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [depot-ubuntu-24.04-4, depot-macos-15, depot-windows-2025-8]
+        os: [ubuntu-24.04, macos-15, windows-2025]
         job: ${{ fromJson(needs.plan.outputs.jobs-array) }}
       fail-fast: false
     steps:
